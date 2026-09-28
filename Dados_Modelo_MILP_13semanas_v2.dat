@@ -1,0 +1,108 @@
+
+SheetConnection sheet("Data_13weeks.xlsx");
+SheetConnection sheet2("Results_13weeks.xlsx");
+
+//_______________________________________________________________________________________________________________//
+//																								 		         //
+//							 	READ SPREADSHEET PARAMETERS   											         //
+//_______________________________________________________________________________________________________________//
+ 
+Alpha from SheetRead(sheet,"Alfa_i");
+Alpha_Max from SheetRead(sheet,"Alfa_Max");
+ 
+P from SheetRead(sheet,"Populacao_Total");
+p from SheetRead(sheet,"Populacao_UF");
+ 
+Beta from SheetRead(sheet,"Beta");
+Rho from SheetRead(sheet,"Rho");
+Mi from SheetRead(sheet,"Mi");
+Phi from SheetRead(sheet,"Phi");
+Gamma2 from SheetRead(sheet,"Gamma2");		// ICU
+Gamma3 from SheetRead(sheet,"Gamma3");		// Regular
+Lambda2 from SheetRead(sheet,"Lambda2");	// ICU
+Lambda3 from SheetRead(sheet,"Lambda3");	// Regular
+
+Theta from SheetRead(sheet,"Theta");
+Epsilon from SheetRead(sheet,"Epsilon");
+Tau from SheetRead(sheet,"Tau");
+m from SheetRead(sheet,"m");
+Inf_Max from SheetRead(sheet,"Inf_Max");
+
+b2 from SheetRead(sheet,"Leitos_UTI");
+b3 from SheetRead(sheet,"Leitos_Regulares");
+
+Eta from SheetRead(sheet,"Eta");
+
+I_inicio from SheetRead(sheet,"Infectados_inicio");
+C_inicio from SheetRead(sheet,"Criticos_inicio");
+H_inicio from SheetRead(sheet,"Medicos_Ativos_inicio");
+S_inicio from SheetRead(sheet,"Suscetiveis_inicio");
+R_inicio from SheetRead(sheet,"Recuperados_inicio");
+M_inicio from SheetRead(sheet,"Mortos_inicio");
+
+V from SheetRead(sheet,"Inf_Min");
+
+AVP_epid from SheetRead(sheet,"AVP_epidemico");
+AVP_econom from SheetRead(sheet,"AVP_economico3"); // [THIS IS THE STANDARD]
+
+
+// SENSITIVITY ANALYSES
+
+// [ENGLISH] For sensitivity analysis of GDP variation (deactivate line 51 and activate one of the lines below as needed)
+// [PORTUGUESE] Para análise de sensibilidade da variação no PIB (desativar linha 51 e ativar uma das linhas abaixo conforme necessidade)
+
+//AVP_econom from SheetRead(sheet,"AVP_economico_menos1");  // -1%
+//AVP_econom from SheetRead(sheet,"AVP_economico_menos5");  // -5%
+//AVP_econom from SheetRead(sheet,"AVP_economico_menos10"); //-10%
+//AVP_econom from SheetRead(sheet,"AVP_economico_menos20"); //-20%
+//AVP_econom from SheetRead(sheet,"AVP_economico_menos50"); //-50%
+//AVP_econom from SheetRead(sheet,"AVP_economico_mais1");   // +1%
+//AVP_econom from SheetRead(sheet,"AVP_economico_mais5");   // +5%
+//AVP_econom from SheetRead(sheet,"AVP_economico_mais10");  //+10%
+//AVP_econom from SheetRead(sheet,"AVP_economico_mais20");  //+20%
+//AVP_econom from SheetRead(sheet,"AVP_economico_mais50");  //+50%
+
+// [ENGLISH] For alpha sensitivity analysis (change the values in the "Alfa_i" field in the "Data_13weeks" input data spreadsheet on the "Population_and_Alfa" tab. Simply copy and paste the calculated values into the "Alfa_i" field on the same tab).
+// [PORTUGUESE] Para análise de sensibilidade de ALFA (alterar os valores no campo "Alfa_i" na planilha de dados de entrada "Data_13weeks" na aba "Population_and_Alfa". Apenas copiar e colar os valores calculados na mesma aba no campo "Alfa_i")
+
+//_______________________________________________________________________________________________________________//
+//																								 		         //
+//								WRITE THE RESULTS IN THE SPREADSHEET   										     //
+//_______________________________________________________________________________________________________________//
+ 
+AVP to SheetWrite(sheet2,"FOB");
+YLL_epidemico to SheetWrite(sheet2,"YLL_parcela_epidemica");
+YLL_economico to SheetWrite(sheet2,"YLL_parcela_economica");
+
+
+I to SheetWrite(sheet2,"infectados");
+C to SheetWrite(sheet2,"criticos");
+H to SheetWrite(sheet2,"doctors");
+S to SheetWrite(sheet2,"suscetiveis");
+R to SheetWrite(sheet2,"recuperados");
+M to SheetWrite(sheet2,"mortos");
+
+Novas_mortes to SheetWrite(sheet2,"Mortes_semanais");
+
+someSet to SheetWrite(sheet2,"xkit");
+
+someSet2 to SheetWrite(sheet2,"Qrkt"); // Q [Recurso][UF][Tempo] TUPLE 2
+
+someSet3 to SheetWrite(sheet2,"escassez"); // s [Recurso][UF][Tempo] TUPLE 3
+
+someSet4 to SheetWrite(sheet2,"zrkt"); // z [Recurso][UF][Tempo] TUPLE 4
+
+Q0 to SheetWrite(sheet2,"Q0kt"); // Q0 [UF][Tempo]
+
+z0 to SheetWrite(sheet2,"z0kt"); // z0 [UF][Tempo]
+
+
+// Linearization variables for quadratic terms
+
+someSet5 to SheetWrite(sheet2,"X_kit"); // X [UF][INF][Tempo] TUPLE 5
+someSet6 to SheetWrite(sheet2,"Yrkt"); // Y [Recurso][UF][Tempo] TUPLE 6
+someSet7 to SheetWrite(sheet2,"Urkt"); // U [Recurso][UF][Tempo] TUPLE 7
+
+Y0 to SheetWrite(sheet2,"Y0"); // Y0 [UF][Tempo]
+
+someSet8 to SheetWrite(sheet2,"Wkit"); // W [UF][INF][Tempo] TUPLE 8

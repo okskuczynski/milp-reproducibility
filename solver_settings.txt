@@ -1,0 +1,32 @@
+SOLVER SETTINGS
+
+Optimization software:
+IBM ILOG CPLEX Optimization Studio
+
+Version:
+22.1.1.0
+
+Solver:
+IBM ILOG CPLEX
+
+Optimization problem:
+Mixed-Integer Linear Programming (MILP)
+
+Solver configuration:
+The computational experiments were performed using the default
+CPLEX 22.1.1.0 solver settings. No solver parameters were explicitly
+modified from their default values.
+
+Selected default settings relevant to reproducibility:
+- Relative MIP gap tolerance: 1.0E-4 (0.01%)
+- Global time limit: 1.0E75 (effectively no time limit)
+- Thread count: Automatic (Threads = 0)
+- MIP emphasis: Balance optimality and feasibility
+- Presolve: Enabled
+- Parallel mode: Automatic
+- Algorithm selection: Automatic
+
+Hardware:
+- CPU: AMD Ryzen 7 2700U with Radeon Vega Mobile Gfx, 2.20 GHz
+- RAM: 12 GB
+- Operating system: Microsoft Windows 10
