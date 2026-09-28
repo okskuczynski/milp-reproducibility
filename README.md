@@ -24,4 +24,3 @@ This repository contains the computational files and processed data associated w
 The computational experiments were performed using IBM ILOG CPLEX Optimization Studio, version 22.1.1.0.
 
 Detailed information on the data sources, parameter definitions, assumptions, reference periods, and parameter calculation procedures is provided in the manuscript and its Appendix A.
-r definitions, assumptions, reference periods, and parameter calculation procedures is provided in the manuscript and its Appendix A.
